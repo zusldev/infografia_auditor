@@ -50,6 +50,8 @@ body {
     scroll-snap-align: start;
     scroll-snap-stop: always;
     padding: 4rem 2rem;
+    --breath-glow: rgba(255, 255, 255, 0.16);
+    --breath-glow-strong: rgba(255, 255, 255, 0.35);
 }
 
 /* ========== HERO SECTION (Sección 1) ========== */
@@ -201,6 +203,77 @@ body {
         0 0 0 1px rgba(255, 255, 255, 0.1),
         inset 0 1px 0 rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.18);
+    isolation: isolate;
+}
+
+.content::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid var(--breath-glow);
+    opacity: 0.25;
+    transform: scale(1);
+    pointer-events: none;
+    z-index: -2;
+    animation: breathe-outline 6s ease-in-out infinite;
+}
+
+.content::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: inherit;
+    box-shadow: 0 0 0 var(--breath-glow);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: -1;
+    animation: breathe-glow 6s ease-in-out infinite;
+}
+
+.content.content--hero::before {
+    animation-duration: 7s;
+}
+
+.content.content--hero::after {
+    animation-duration: 7s;
+}
+
+.content.content--credits::before {
+    animation-duration: 8s;
+}
+
+.content.content--credits::after {
+    animation-duration: 8s;
+}
+
+@keyframes breathe-outline {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.2;
+    }
+    50% {
+        transform: scale(1.015);
+        opacity: 0.5;
+    }
+}
+
+@keyframes breathe-glow {
+    0%, 100% {
+        box-shadow: 0 0 6px var(--breath-glow);
+        opacity: 0.25;
+    }
+    50% {
+        box-shadow: 0 0 28px var(--breath-glow-strong);
+        opacity: 0.6;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .content::before,
+    .content::after {
+        animation: none;
+    }
 }
 
 .content.content--spacious {
@@ -521,6 +594,8 @@ body {
         radial-gradient(circle at 10% 20%, rgba(14, 165, 233, 0.4) 0%, transparent 40%),
         radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.4) 0%, transparent 40%),
         linear-gradient(135deg, #0c4a6e 0%, #0369a1 25%, #0284c7 50%, #0ea5e9 75%, #38bdf8 100%);
+    --breath-glow: rgba(56, 189, 248, 0.18);
+    --breath-glow-strong: rgba(59, 130, 246, 0.45);
 }
 
 .section-1 .layer-1 {
@@ -549,6 +624,8 @@ body {
         radial-gradient(circle at 15% 30%, rgba(52, 211, 153, 0.4) 0%, transparent 40%),
         radial-gradient(circle at 85% 70%, rgba(16, 185, 129, 0.4) 0%, transparent 40%),
         linear-gradient(135deg, #064e3b 0%, #047857 25%, #059669 50%, #10b981 75%, #34d399 100%);
+    --breath-glow: rgba(110, 231, 183, 0.18);
+    --breath-glow-strong: rgba(16, 185, 129, 0.45);
 }
 
 .section-2 .layer-3 {
@@ -571,6 +648,8 @@ body {
         radial-gradient(circle at 20% 20%, rgba(167, 139, 250, 0.4) 0%, transparent 40%),
         radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.4) 0%, transparent 40%),
         linear-gradient(135deg, #4c1d95 0%, #6d28d9 25%, #7c3aed 50%, #8b5cf6 75%, #a78bfa 100%);
+    --breath-glow: rgba(196, 181, 253, 0.18);
+    --breath-glow-strong: rgba(124, 58, 237, 0.45);
 }
 
 .section-3 .layer-5 {
@@ -593,6 +672,8 @@ body {
         radial-gradient(circle at 10% 30%, rgba(251, 146, 60, 0.4) 0%, transparent 40%),
         radial-gradient(circle at 90% 70%, rgba(234, 88, 12, 0.4) 0%, transparent 40%),
         linear-gradient(135deg, #9a3412 0%, #c2410c 25%, #ea580c 50%, #f97316 75%, #fb923c 100%);
+    --breath-glow: rgba(253, 186, 116, 0.18);
+    --breath-glow-strong: rgba(234, 88, 12, 0.45);
 }
 
 .section-4 .layer-7 {
@@ -615,6 +696,8 @@ body {
         radial-gradient(circle at 25% 25%, rgba(148, 163, 184, 0.4) 0%, transparent 40%),
         radial-gradient(circle at 75% 75%, rgba(100, 116, 139, 0.4) 0%, transparent 40%),
         linear-gradient(135deg, #0f172a 0%, #1e293b 25%, #334155 50%, #475569 75%, #64748b 100%);
+    --breath-glow: rgba(203, 213, 225, 0.18);
+    --breath-glow-strong: rgba(148, 163, 184, 0.45);
 }
 
 .section-5 .layer-9 {
@@ -637,6 +720,8 @@ body {
         radial-gradient(circle at 20% 30%, rgba(253, 224, 71, 0.4) 0%, transparent 40%),
         radial-gradient(circle at 80% 70%, rgba(250, 204, 21, 0.4) 0%, transparent 40%),
         linear-gradient(135deg, #78350f 0%, #92400e 20%, #a16207 40%, #ca8a04 60%, #eab308 80%, #facc15 100%);
+    --breath-glow: rgba(253, 224, 71, 0.2);
+    --breath-glow-strong: rgba(250, 204, 21, 0.5);
 }
 
 .section-6 .layer-11 {
