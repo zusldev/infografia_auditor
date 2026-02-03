@@ -14,6 +14,11 @@ body {
 
 :root {
     --container-max-width: 1100px;
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: 1px solid rgba(255, 255, 255, 0.15);
+    --card-hover-bg: rgba(255, 255, 255, 0.12);
+    --card-hover-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    --card-radius: 15px;
 }
 
 /* Scrollbar personalizado */
@@ -48,53 +53,17 @@ body {
 }
 
 /* ========== HERO SECTION (Sección 1) ========== */
-.hero-content {
-    position: relative;
-    z-index: 10;
-    text-align: center;
-    color: #fff;
+.content.content--hero {
     padding: 3.5rem;
     background: 
         linear-gradient(135deg, rgba(0, 0, 0, 0.88) 0%, rgba(10, 25, 47, 0.92) 100%);
     border-radius: 25px;
     backdrop-filter: blur(25px) saturate(200%);
-    width: 100%;
-    max-width: var(--container-max-width);
-    margin: 0 auto;
-    box-sizing: border-box;
     box-shadow: 
         0 15px 50px rgba(0, 0, 0, 0.6),
         0 0 0 1px rgba(59, 130, 246, 0.3),
         inset 0 1px 0 rgba(255, 255, 255, 0.15);
     border: 2px solid rgba(59, 130, 246, 0.3);
-}
-
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 0.7rem 1.8rem;
-    background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(59, 130, 246, 0.3));
-    border-radius: 50px;
-    border: 1px solid rgba(59, 130, 246, 0.5);
-    margin-bottom: 2rem;
-    animation: pulse-glow 3s ease-in-out infinite;
-}
-
-@keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
-    50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.7); }
-}
-
-.badge-icon {
-    font-size: 1.8rem;
-}
-
-.hero-badge .badge-text {
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 2px;
-    color: #60a5fa;
 }
 
 .hero-title {
@@ -234,8 +203,18 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.info-section {
+.content.content--spacious {
     padding: 3.5rem;
+}
+
+.content.content--credits {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.88) 0%, rgba(20, 20, 20, 0.92) 100%);
+    border: 2px solid rgba(250, 204, 21, 0.5);
+}
+
+.content-inner {
+    width: 50%;
+    margin: 0 auto;
 }
 
 .section-header {
@@ -257,6 +236,19 @@ body {
     letter-spacing: -0.5px;
 }
 
+.card {
+    background: var(--card-bg);
+    border: var(--card-border);
+    border-radius: var(--card-radius);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    background: var(--card-hover-bg);
+    box-shadow: var(--card-hover-shadow);
+}
+
 /* Info Grid - Sección 2 */
 .info-grid {
     display: grid;
@@ -267,19 +259,9 @@ body {
     box-sizing: border-box;
 }
 
-.info-card {
-    background: rgba(255, 255, 255, 0.08);
+.card--info {
     padding: 2rem;
-    border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    transition: all 0.3s ease;
     text-align: left;
-}
-
-.info-card:hover {
-    transform: translateY(-8px);
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .card-icon {
@@ -288,19 +270,19 @@ body {
     display: block;
 }
 
-.info-card h4 {
+.card--info h4 {
     font-size: 1.5rem;
     margin-bottom: 1rem;
     color: #fff;
     font-weight: 700;
 }
 
-.info-card ul {
+.card--info ul {
     list-style: none;
     padding: 0;
 }
 
-.info-card li {
+.card--info li {
     padding: 0.6rem 0;
     padding-left: 1.5rem;
     position: relative;
@@ -311,7 +293,7 @@ body {
     overflow-wrap: break-word;
 }
 
-.info-card li::before {
+.card--info li::before {
     content: "▸";
     position: absolute;
     left: 0;
@@ -326,22 +308,10 @@ body {
     gap: 2.5rem;
 }
 
-.content-block {
+.card--block {
     padding: 2.5rem;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    transition: all 0.3s ease;
-}
-
-.content-block:hover {
-    transform: translateY(-8px);
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
-}
-
-.detailed-block {
     text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .block-header {
@@ -391,7 +361,7 @@ body {
     flex-shrink: 0;
 }
 
-.skill-item span:last-child {
+.skill-text {
     font-size: 1.05rem;
     line-height: 1.5;
     color: #e2e8f0;
@@ -408,21 +378,10 @@ body {
 
 }
 
-.career-card {
-    background: rgba(255, 255, 255, 0.08);
+.card--career {
     padding: 1.5rem;
-    border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
     text-align: center;
-    transition: all 0.3s ease;
     width: 100%;
-    box-sizing: border-box;
-}
-
-.career-card:hover {
-    transform: translateY(-8px);
-    background: rgba(255, 255, 255, 0.12);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
 .career-icon {
@@ -431,14 +390,14 @@ body {
     display: block;
 }
 
-.career-card h4 {
+.card--career h4 {
     font-size: 1.6rem;
     margin-bottom: 1rem;
     color: #fff;
     font-weight: 700;
 }
 
-.career-card p {
+.card--career p {
     font-size: 1.05rem;
     line-height: 1.7;
     color: #cbd5e1;
@@ -695,20 +654,6 @@ body {
 }
 
 /* Estilos para la tarjeta de créditos */
-.credits-card {
-    background: linear-gradient(135deg, rgba(0, 0, 0, 0.88) 0%, rgba(20, 20, 20, 0.92) 100%);
-    border: 2px solid rgba(250, 204, 21, 0.5);
-    padding: 3rem;
-    width: 100%;
-    max-width: var(--container-max-width);
-    margin: 0 auto;
-    box-sizing: border-box;
-}
-.padding-content {
-    width: 50%;
-    margin: 0 auto;
-    box-sizing: border-box;
-}
 
 .university-header {
     margin-bottom: 2.5rem;
@@ -803,23 +748,18 @@ body {
     margin-bottom: 0.3rem;
 }
 
-.badge-year {
-    font-size: 1rem;
-    color: #fde047;
-    opacity: 0.8;
-}
-
 /* Responsive */
 @media (max-width: 1100px) {
     .parallax-section {
         padding: 3.5rem 1.5rem;
     }
 
-    .hero-content, .content {
+    .content,
+    .content.content--hero {
         padding: 2.5rem 2rem;
     }
 
-    .info-section {
+    .content.content--spacious {
         padding: 2.5rem 2rem;
     }
 
@@ -847,21 +787,13 @@ body {
         padding: 3rem 1.5rem;
     }
 
-    .hero-content, .content {
+    .content,
+    .content.content--hero {
         padding: 2rem 1.5rem;
     }
 
-    .info-section {
+    .content.content--spacious {
         padding: 2rem 1.5rem;
-    }
-
-    .hero-badge {
-        padding: 0.5rem 1.6rem;
-        gap: 8px;
-    }
-
-    .hero-badge .badge-text {
-        font-size: 0.9rem;
     }
 
     .hero-title h1 {
@@ -907,6 +839,10 @@ body {
     .salary-badge {
         padding: 1rem 1.5rem;
     }
+
+    .content-inner {
+        width: 100%;
+    }
 }
 
 @media (max-width: 768px) {
@@ -918,11 +854,12 @@ body {
         display: none;
     }
 
-    .hero-content, .content {
+    .content,
+    .content.content--hero {
         padding: 1.5rem 1rem;
     }
 
-    .info-section {
+    .content.content--spacious {
         padding: 1.5rem 1rem;
     }
 
@@ -978,16 +915,16 @@ body {
         gap: 1rem;
     }
 
-    .info-card, .content-block, .career-card {
+    .card--info, .card--block, .card--career {
         padding: 1.2rem;
     }
 
-    .info-card h4 {
+    .card--info h4 {
         font-size: 1.3rem;
         margin-bottom: 0.8rem;
     }
 
-    .info-card li {
+    .card--info li {
         font-size: 0.95rem;
     }
 
@@ -995,11 +932,11 @@ body {
         font-size: 3rem;
     }
 
-    .career-card h4 {
+    .card--career h4 {
         font-size: 1.3rem;
     }
 
-    .career-card p {
+    .card--career p {
         font-size: 1rem;
     }
 
@@ -1011,7 +948,7 @@ body {
         font-size: 0.95rem;
     }
 
-    .credits-card {
+    .content--credits {
         padding: 1.5rem 1rem;
     }
 
@@ -1032,11 +969,12 @@ body {
         padding: 2rem 0.8rem;
     }
 
-    .hero-content, .content {
+    .content,
+    .content.content--hero {
         padding: 1.2rem 0.8rem;
     }
 
-    .info-section {
+    .content.content--spacious {
         padding: 1.2rem 0.8rem;
     }
 
@@ -1094,16 +1032,16 @@ body {
         gap: 0.8rem;
     }
 
-    .info-card {
+    .card--info {
         padding: 1rem;
     }
 
-    .info-card h4 {
+    .card--info h4 {
         font-size: 1.1rem;
         margin-bottom: 0.8rem;
     }
 
-    .info-card li {
+    .card--info li {
         font-size: 0.9rem;
         padding: 0.5rem 0;
     }
@@ -1112,7 +1050,7 @@ body {
         gap: 0.8rem;
     }
 
-    .career-card {
+    .card--career {
         padding: 1rem;
     }
 
@@ -1120,12 +1058,12 @@ body {
         font-size: 2.5rem;
     }
 
-    .career-card h4 {
+    .card--career h4 {
         font-size: 1.1rem;
         margin-bottom: 0.6rem;
     }
 
-    .career-card p {
+    .card--career p {
         font-size: 0.9rem;
         line-height: 1.6;
     }
@@ -1153,7 +1091,7 @@ body {
         font-size: 1.3rem;
     }
 
-    .skill-item span:last-child {
+    .skill-text {
         font-size: 0.9rem;
     }
 
